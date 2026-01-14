@@ -478,9 +478,10 @@
         </div>
     </div>
     
-    <!-- Audio Element -->
+    <!-- Audio Element with a more reliable source -->
     <audio id="bg-music" loop>
         <source src="https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" type="audio/mpeg">
+        <source src="https://assets.mixkit.co/music/preview/mixkit-tender-romance-409.mp3" type="audio/mpeg">
     </audio>
     
     <script>
@@ -498,39 +499,52 @@
             floatingEmojisContainer.appendChild(emoji);
         }
         
-        // Music player functionality
+        // Music player functionality - FIXED
         const bgMusic = document.getElementById('bg-music');
         const playBtn = document.getElementById('playBtn');
         const playIcon = playBtn.querySelector('i');
         
         let isPlaying = false;
         
+        // Function to play music
+        function playMusic() {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                playIcon.className = 'fas fa-pause';
+                console.log("Music is playing!");
+            }).catch(error => {
+                console.log("Playback failed:", error);
+                // Show a simple alert to let user know they need to interact
+                alert("Click the play button to start the beautiful birthday music for Ester Rose! 🎵");
+            });
+        }
+        
+        // Function to pause music
+        function pauseMusic() {
+            bgMusic.pause();
+            isPlaying = false;
+            playIcon.className = 'fas fa-play';
+        }
+        
+        // Toggle play/pause on button click
         playBtn.addEventListener('click', () => {
             if (isPlaying) {
-                bgMusic.pause();
-                playIcon.className = 'fas fa-play';
+                pauseMusic();
             } else {
-                bgMusic.play().catch(e => {
-                    // If autoplay is blocked, show a message
-                    alert("Please click the play button to start the music. Some browsers require user interaction to play audio.");
-                });
-                playIcon.className = 'fas fa-pause';
+                playMusic();
             }
-            isPlaying = !isPlaying;
         });
         
-        // Autoplay music with user interaction
+        // Preload the audio
+        bgMusic.load();
+        
+        // Try to autoplay when user interacts with the page
         document.addEventListener('click', function initAudio() {
+            // Try to play on first user interaction
             if (!isPlaying) {
-                bgMusic.play().then(() => {
-                    isPlaying = true;
-                    playIcon.className = 'fas fa-pause';
-                }).catch(e => {
-                    // If autoplay fails, just wait for manual play
-                });
+                playMusic();
             }
-            document.removeEventListener('click', initAudio);
-        });
+        }, { once: true }); // Only try once
         
         // Add a subtle pulsing effect to the title
         const title = document.querySelector('h1');
@@ -538,6 +552,15 @@
             title.style.transform = title.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
             title.style.transition = 'transform 0.5s ease';
         }, 1500);
+        
+        // Add click effect to teddy bear
+        const teddyBear = document.querySelector('.teddy-bear');
+        teddyBear.addEventListener('click', () => {
+            teddyBear.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                teddyBear.style.transform = '';
+            }, 300);
+        });
     </script>
 </body>
 </html>
