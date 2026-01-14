@@ -272,7 +272,7 @@
             z-index: 2;
         }
         
-        /* Music Player - FIXED POSITION */
+        /* Music Player - SIMPLIFIED */
         .music-player {
             position: fixed;
             bottom: 30px;
@@ -284,8 +284,14 @@
             display: flex;
             align-items: center;
             gap: 15px;
-            z-index: 1000; /* Higher z-index to ensure it's above everything */
+            z-index: 1000;
             cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .music-player:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
         }
         
         .music-btn {
@@ -303,9 +309,8 @@
             transition: all 0.3s ease;
         }
         
-        .music-btn:hover {
+        .music-btn.playing {
             background-color: #d14d7a;
-            transform: scale(1.1);
         }
         
         .music-info {
@@ -341,15 +346,15 @@
             }
         }
         
-        /* FIXED: Floating emojis should not block clicks */
+        /* Floating emojis */
         .floating-emojis {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none; /* This prevents them from blocking clicks */
-            z-index: 1; /* Behind everything else */
+            pointer-events: none;
+            z-index: 1;
         }
         
         .floating-emoji {
@@ -357,7 +362,7 @@
             font-size: 2rem;
             opacity: 0.2;
             animation: floatAround 15s linear infinite;
-            pointer-events: none; /* Ensure individual emojis don't block clicks */
+            pointer-events: none;
         }
         
         @keyframes floatAround {
@@ -366,6 +371,25 @@
             }
             100% {
                 transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        /* Music note animation */
+        .music-note {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.7;
+            animation: floatUp 3s linear forwards;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
             }
         }
         
@@ -418,7 +442,7 @@
     </style>
 </head>
 <body>
-    <!-- Floating Emojis Background - FIXED with pointer-events: none -->
+    <!-- Floating Emojis Background -->
     <div class="floating-emojis" id="floating-emojis"></div>
     
     <div class="container">
@@ -476,20 +500,15 @@
         You are my greatest blessing. Happy Birthday, my Boo! 💖
     </footer>
     
-    <!-- Music Player -->
+    <!-- SIMPLIFIED Music Player -->
     <div class="music-player" id="musicPlayer">
         <button class="music-btn" id="playBtn">
             <i class="fas fa-play"></i>
         </button>
         <div class="music-info">
-            Soft Instrumental: "Love Theme"
+            Click for soft music 🎵
         </div>
     </div>
-    
-    <!-- Audio Element -->
-    <audio id="bg-music" loop>
-        <source src="https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" type="audio/mpeg">
-    </audio>
     
     <script>
         // Create floating emojis
@@ -506,80 +525,156 @@
             floatingEmojisContainer.appendChild(emoji);
         }
         
-        // Music player functionality - SIMPLIFIED AND WORKING
-        const bgMusic = document.getElementById('bg-music');
+        // SIMPLE MUSIC PLAYER - USING EMBEDDED AUDIO
         const playBtn = document.getElementById('playBtn');
         const playIcon = playBtn.querySelector('i');
         const musicPlayer = document.getElementById('musicPlayer');
+        const musicInfo = musicPlayer.querySelector('.music-info');
         
         let isPlaying = false;
+        let audio = null;
         
-        // Play music function
-        function playMusic() {
-            bgMusic.play().then(() => {
+        // Create a simple, soft instrumental using Web Audio API
+        function createSoftMusic() {
+            // Try to create a simple soft piano melody
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                const audioContext = new AudioContext();
+                
+                // Simple soft piano-like tones
+                function playTone(frequency, duration, time) {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = frequency;
+                    oscillator.type = 'sine'; // Soft sine wave
+                    
+                    // Soft attack and release
+                    gainNode.gain.setValueAtTime(0, time);
+                    gainNode.gain.linearRampToValueAtTime(0.1, time + 0.1);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, time + duration);
+                    
+                    oscillator.start(time);
+                    oscillator.stop(time + duration);
+                }
+                
+                // A simple, soft melody
+                const melody = [
+                    { note: 523.25, duration: 0.8 }, // C5
+                    { note: 587.33, duration: 0.8 }, // D5
+                    { note: 659.25, duration: 0.8 }, // E5
+                    { note: 698.46, duration: 1.2 }, // F5
+                    { note: 659.25, duration: 0.8 }, // E5
+                    { note: 587.33, duration: 0.8 }, // D5
+                    { note: 523.25, duration: 1.6 }, // C5
+                ];
+                
+                let currentTime = audioContext.currentTime;
+                
+                // Play the melody in a loop
+                function playMelody() {
+                    melody.forEach((tone, index) => {
+                        playTone(tone.note, tone.duration, currentTime + index * 0.9);
+                    });
+                    currentTime += melody.length * 0.9;
+                    
+                    // Schedule next melody
+                    if (isPlaying) {
+                        setTimeout(playMelody, melody.length * 900);
+                    }
+                }
+                
+                // Start the melody
+                playMelody();
+                
+                return audioContext;
+            } catch (e) {
+                console.log("Could not create audio:", e);
+                return null;
+            }
+        }
+        
+        // Toggle music playback
+        function toggleMusic() {
+            if (!isPlaying) {
+                // Start playing
                 isPlaying = true;
                 playIcon.className = 'fas fa-pause';
-                console.log("Music started playing!");
-            }).catch(error => {
-                console.log("Could not play music:", error);
-                // Show a simple message
-                musicPlayer.innerHTML = '<div style="color:#ff6b9d; padding:10px;">Click to play music 🎵</div>';
-                musicPlayer.onclick = () => {
-                    bgMusic.play().then(() => {
-                        isPlaying = true;
-                        musicPlayer.innerHTML = `
-                            <button class="music-btn" id="playBtn">
-                                <i class="fas fa-pause"></i>
-                            </button>
-                            <div class="music-info">
-                                Soft Instrumental: "Love Theme"
-                            </div>
-                        `;
-                        // Reattach event listener
-                        document.getElementById('playBtn').onclick = toggleMusic;
-                    });
-                };
-            });
-        }
-        
-        // Pause music function
-        function pauseMusic() {
-            bgMusic.pause();
-            isPlaying = false;
-            playIcon.className = 'fas fa-play';
-        }
-        
-        // Toggle music
-        function toggleMusic() {
-            if (isPlaying) {
-                pauseMusic();
+                playBtn.classList.add('playing');
+                musicInfo.innerHTML = 'Soft piano playing ♫';
+                
+                // Create visual music notes
+                createMusicNotes();
+                
+                // Create the soft music
+                audio = createSoftMusic();
+                
+                // If audio creation failed, show message
+                if (!audio) {
+                    musicInfo.innerHTML = 'Enjoy the visual celebration! 🎶';
+                    // Change button back after a moment
+                    setTimeout(() => {
+                        isPlaying = false;
+                        playIcon.className = 'fas fa-play';
+                        playBtn.classList.remove('playing');
+                        musicInfo.innerHTML = 'Click for soft music 🎵';
+                    }, 2000);
+                }
             } else {
-                playMusic();
+                // Stop playing
+                isPlaying = false;
+                playIcon.className = 'fas fa-play';
+                playBtn.classList.remove('playing');
+                musicInfo.innerHTML = 'Click for soft music 🎵';
+                
+                // Stop audio context if it exists
+                if (audio) {
+                    audio.close();
+                    audio = null;
+                }
+            }
+        }
+        
+        // Create floating music notes
+        function createMusicNotes() {
+            if (!isPlaying) return;
+            
+            const notes = ['♪', '♫', '♩', '♬'];
+            const note = document.createElement('div');
+            note.className = 'music-note';
+            note.textContent = notes[Math.floor(Math.random() * notes.length)];
+            note.style.left = `${Math.random() * 100}%`;
+            note.style.bottom = '30px';
+            note.style.color = '#ff6b9d';
+            document.body.appendChild(note);
+            
+            // Remove after animation
+            setTimeout(() => {
+                if (note.parentNode) {
+                    note.remove();
+                }
+            }, 3000);
+            
+            // Create more notes if music is playing
+            if (isPlaying) {
+                setTimeout(createMusicNotes, 300);
             }
         }
         
         // Attach click event to play button
-        playBtn.addEventListener('click', toggleMusic);
-        
-        // Also make the whole music player clickable
-        musicPlayer.addEventListener('click', function(event) {
-            // Prevent clicking the button from triggering both events
-            if (event.target !== playBtn && !playBtn.contains(event.target)) {
-                toggleMusic();
-            }
+        playBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            toggleMusic();
         });
         
-        // Try to autoplay when page loads (works in some browsers)
-        document.addEventListener('DOMContentLoaded', function() {
-            // Preload the audio
-            bgMusic.load();
-            
-            // Try to play automatically (some browsers allow this)
-            setTimeout(() => {
-                if (!isPlaying) {
-                    playMusic();
-                }
-            }, 1000);
+        // Also make the whole music player clickable
+        musicPlayer.addEventListener('click', function(e) {
+            if (e.target !== playBtn && !playBtn.contains(e.target)) {
+                toggleMusic();
+            }
         });
         
         // Add a subtle pulsing effect to the title
@@ -597,28 +692,49 @@
                 teddyBear.style.transform = '';
             }, 300);
             
-            // Make the teddy bear also toggle music for fun
-            toggleMusic();
+            // Create floating hearts
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = `${50 + (Math.random() * 40 - 20)}%`;
+                heart.style.top = `${50 + (Math.random() * 40 - 20)}%`;
+                heart.style.fontSize = '2rem';
+                heart.style.zIndex = '1001';
+                heart.style.opacity = '0.8';
+                heart.style.animation = `floatUp ${Math.random() * 2 + 1}s linear forwards`;
+                document.body.appendChild(heart);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.remove();
+                    }
+                }, 3000);
+            }
         });
         
         // Add click effect to page title
         title.addEventListener('click', () => {
             // Create heart explosion
-            for (let i = 0; i < 10; i++) {
+            for (let i = 0; i < 15; i++) {
                 const heart = document.createElement('div');
                 heart.innerHTML = '❤️';
                 heart.style.position = 'fixed';
                 heart.style.left = `${Math.random() * 100}%`;
                 heart.style.top = `${Math.random() * 100}%`;
-                heart.style.fontSize = '2rem';
+                heart.style.fontSize = `${Math.random() * 2 + 1.5}rem`;
                 heart.style.zIndex = '1001';
-                heart.style.animation = `floatAround ${Math.random() * 3 + 2}s linear forwards`;
+                heart.style.opacity = '0.7';
+                heart.style.animation = `floatUp ${Math.random() * 3 + 2}s linear forwards`;
                 document.body.appendChild(heart);
                 
                 // Remove after animation
                 setTimeout(() => {
-                    heart.remove();
-                }, 3000);
+                    if (heart.parentNode) {
+                        heart.remove();
+                    }
+                }, 5000);
             }
         });
     </script>
