@@ -26,6 +26,8 @@
             max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
+            position: relative;
+            z-index: 2;
         }
         
         /* Header Styles */
@@ -65,6 +67,7 @@
             height: 280px;
             position: relative;
             animation: float 6s ease-in-out infinite;
+            cursor: pointer;
         }
         
         .teddy-body {
@@ -265,9 +268,11 @@
             color: #8a4b8c;
             border-top: 1px solid rgba(209, 77, 122, 0.2);
             margin-top: 40px;
+            position: relative;
+            z-index: 2;
         }
         
-        /* Music Player */
+        /* Music Player - FIXED POSITION */
         .music-player {
             position: fixed;
             bottom: 30px;
@@ -279,7 +284,8 @@
             display: flex;
             align-items: center;
             gap: 15px;
-            z-index: 100;
+            z-index: 1000; /* Higher z-index to ensure it's above everything */
+            cursor: pointer;
         }
         
         .music-btn {
@@ -335,14 +341,15 @@
             }
         }
         
+        /* FIXED: Floating emojis should not block clicks */
         .floating-emojis {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none;
-            z-index: -1;
+            pointer-events: none; /* This prevents them from blocking clicks */
+            z-index: 1; /* Behind everything else */
         }
         
         .floating-emoji {
@@ -350,6 +357,7 @@
             font-size: 2rem;
             opacity: 0.2;
             animation: floatAround 15s linear infinite;
+            pointer-events: none; /* Ensure individual emojis don't block clicks */
         }
         
         @keyframes floatAround {
@@ -410,7 +418,7 @@
     </style>
 </head>
 <body>
-    <!-- Floating Emojis Background -->
+    <!-- Floating Emojis Background - FIXED with pointer-events: none -->
     <div class="floating-emojis" id="floating-emojis"></div>
     
     <div class="container">
@@ -469,7 +477,7 @@
     </footer>
     
     <!-- Music Player -->
-    <div class="music-player">
+    <div class="music-player" id="musicPlayer">
         <button class="music-btn" id="playBtn">
             <i class="fas fa-play"></i>
         </button>
@@ -478,10 +486,9 @@
         </div>
     </div>
     
-    <!-- Audio Element with a more reliable source -->
+    <!-- Audio Element -->
     <audio id="bg-music" loop>
         <source src="https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" type="audio/mpeg">
-        <source src="https://assets.mixkit.co/music/preview/mixkit-tender-romance-409.mp3" type="audio/mpeg">
     </audio>
     
     <script>
@@ -499,52 +506,81 @@
             floatingEmojisContainer.appendChild(emoji);
         }
         
-        // Music player functionality - FIXED
+        // Music player functionality - SIMPLIFIED AND WORKING
         const bgMusic = document.getElementById('bg-music');
         const playBtn = document.getElementById('playBtn');
         const playIcon = playBtn.querySelector('i');
+        const musicPlayer = document.getElementById('musicPlayer');
         
         let isPlaying = false;
         
-        // Function to play music
+        // Play music function
         function playMusic() {
             bgMusic.play().then(() => {
                 isPlaying = true;
                 playIcon.className = 'fas fa-pause';
-                console.log("Music is playing!");
+                console.log("Music started playing!");
             }).catch(error => {
-                console.log("Playback failed:", error);
-                // Show a simple alert to let user know they need to interact
-                alert("Click the play button to start the beautiful birthday music for Ester Rose! 🎵");
+                console.log("Could not play music:", error);
+                // Show a simple message
+                musicPlayer.innerHTML = '<div style="color:#ff6b9d; padding:10px;">Click to play music 🎵</div>';
+                musicPlayer.onclick = () => {
+                    bgMusic.play().then(() => {
+                        isPlaying = true;
+                        musicPlayer.innerHTML = `
+                            <button class="music-btn" id="playBtn">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                            <div class="music-info">
+                                Soft Instrumental: "Love Theme"
+                            </div>
+                        `;
+                        // Reattach event listener
+                        document.getElementById('playBtn').onclick = toggleMusic;
+                    });
+                };
             });
         }
         
-        // Function to pause music
+        // Pause music function
         function pauseMusic() {
             bgMusic.pause();
             isPlaying = false;
             playIcon.className = 'fas fa-play';
         }
         
-        // Toggle play/pause on button click
-        playBtn.addEventListener('click', () => {
+        // Toggle music
+        function toggleMusic() {
             if (isPlaying) {
                 pauseMusic();
             } else {
                 playMusic();
             }
+        }
+        
+        // Attach click event to play button
+        playBtn.addEventListener('click', toggleMusic);
+        
+        // Also make the whole music player clickable
+        musicPlayer.addEventListener('click', function(event) {
+            // Prevent clicking the button from triggering both events
+            if (event.target !== playBtn && !playBtn.contains(event.target)) {
+                toggleMusic();
+            }
         });
         
-        // Preload the audio
-        bgMusic.load();
-        
-        // Try to autoplay when user interacts with the page
-        document.addEventListener('click', function initAudio() {
-            // Try to play on first user interaction
-            if (!isPlaying) {
-                playMusic();
-            }
-        }, { once: true }); // Only try once
+        // Try to autoplay when page loads (works in some browsers)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Preload the audio
+            bgMusic.load();
+            
+            // Try to play automatically (some browsers allow this)
+            setTimeout(() => {
+                if (!isPlaying) {
+                    playMusic();
+                }
+            }, 1000);
+        });
         
         // Add a subtle pulsing effect to the title
         const title = document.querySelector('h1');
@@ -560,6 +596,30 @@
             setTimeout(() => {
                 teddyBear.style.transform = '';
             }, 300);
+            
+            // Make the teddy bear also toggle music for fun
+            toggleMusic();
+        });
+        
+        // Add click effect to page title
+        title.addEventListener('click', () => {
+            // Create heart explosion
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.fontSize = '2rem';
+                heart.style.zIndex = '1001';
+                heart.style.animation = `floatAround ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(heart);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }
         });
     </script>
 </body>
