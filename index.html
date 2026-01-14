@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ester Rose ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeff6 0%, #fff0f5 100%);
+            color: #5a3d5c;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: #d14d7a;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            color: #8a4b8c;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        
+        /* Teddy Bear Section */
+        .teddy-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .teddy-bear {
+            width: 280px;
+            height: 280px;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .teddy-body {
+            width: 180px;
+            height: 180px;
+            background-color: #d2691e;
+            border-radius: 50%;
+            position: absolute;
+            top: 60px;
+            left: 50px;
+        }
+        
+        .teddy-head {
+            width: 140px;
+            height: 140px;
+            background-color: #d2691e;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 70px;
+        }
+        
+        .teddy-ear {
+            width: 50px;
+            height: 50px;
+            background-color: #8b4513;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+        }
+        
+        .teddy-ear.left {
+            left: 40px;
+        }
+        
+        .teddy-ear.right {
+            right: 40px;
+        }
+        
+        .teddy-eye {
+            width: 20px;
+            height: 20px;
+            background-color: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 50px;
+        }
+        
+        .teddy-eye.left {
+            left: 50px;
+        }
+        
+        .teddy-eye.right {
+            right: 50px;
+        }
+        
+        .teddy-nose {
+            width: 25px;
+            height: 15px;
+            background-color: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 80px;
+            left: 57.5px;
+        }
+        
+        .teddy-mouth {
+            width: 30px;
+            height: 15px;
+            border-bottom: 3px solid #000;
+            border-radius: 0 0 30px 30px;
+            position: absolute;
+            top: 100px;
+            left: 55px;
+        }
+        
+        .teddy-arm {
+            width: 80px;
+            height: 40px;
+            background-color: #d2691e;
+            border-radius: 40px;
+            position: absolute;
+            top: 120px;
+        }
+        
+        .teddy-arm.left {
+            left: 0;
+            transform: rotate(30deg);
+        }
+        
+        .teddy-arm.right {
+            right: 0;
+            transform: rotate(-30deg);
+        }
+        
+        .teddy-leg {
+            width: 60px;
+            height: 80px;
+            background-color: #d2691e;
+            border-radius: 30px;
+            position: absolute;
+            bottom: 0;
+        }
+        
+        .teddy-leg.left {
+            left: 60px;
+        }
+        
+        .teddy-leg.right {
+            right: 60px;
+        }
+        
+        .teddy-heart {
+            position: absolute;
+            top: 100px;
+            left: 105px;
+            color: #ff6b9d;
+            font-size: 2.5rem;
+            z-index: 10;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        /* Message Section */
+        .message-section {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff9ec0, #d14d7a);
+        }
+        
+        .message-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #d14d7a;
+            margin-bottom: 20px;
+        }
+        
+        .message-content {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .message-content i {
+            color: #ff6b9d;
+            margin: 0 5px;
+        }
+        
+        .qualities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .quality {
+            background: linear-gradient(to right, #ffeff6, #ffe4ec);
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .quality i {
+            color: #d14d7a;
+        }
+        
+        /* Emoji Section */
+        .emoji-section {
+            text-align: center;
+            margin: 50px 0;
+            font-size: 2.5rem;
+            animation: emojiWave 3s infinite;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            font-size: 1.2rem;
+            color: #8a4b8c;
+            border-top: 1px solid rgba(209, 77, 122, 0.2);
+            margin-top: 40px;
+        }
+        
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: white;
+            border-radius: 50px;
+            padding: 15px 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+        }
+        
+        .music-btn {
+            background-color: #ff6b9d;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .music-btn:hover {
+            background-color: #d14d7a;
+            transform: scale(1.1);
+        }
+        
+        .music-info {
+            font-size: 1rem;
+            color: #5a3d5c;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        @keyframes emojiWave {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .floating-emojis {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: floatAround 15s linear infinite;
+        }
+        
+        @keyframes floatAround {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .teddy-bear {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .teddy-body {
+                width: 150px;
+                height: 150px;
+                left: 45px;
+                top: 50px;
+            }
+            
+            .teddy-head {
+                width: 120px;
+                height: 120px;
+                left: 60px;
+            }
+            
+            .message-section {
+                padding: 25px;
+            }
+            
+            .message-title {
+                font-size: 2.5rem;
+            }
+            
+            .message-content {
+                font-size: 1.1rem;
+            }
+            
+            .music-player {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Emojis Background -->
+    <div class="floating-emojis" id="floating-emojis"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Happy Birthday Ester Rose ❤️</h1>
+            <div class="subtitle">To the most beautiful soul I know</div>
+        </header>
+        
+        <section class="teddy-section">
+            <div class="teddy-bear">
+                <div class="teddy-head">
+                    <div class="teddy-ear left"></div>
+                    <div class="teddy-ear right"></div>
+                    <div class="teddy-eye left"></div>
+                    <div class="teddy-eye right"></div>
+                    <div class="teddy-nose"></div>
+                    <div class="teddy-mouth"></div>
+                </div>
+                <div class="teddy-body"></div>
+                <div class="teddy-arm left"></div>
+                <div class="teddy-arm right"></div>
+                <div class="teddy-leg left"></div>
+                <div class="teddy-leg right"></div>
+                <div class="teddy-heart">❤️</div>
+            </div>
+            
+            <div class="message-section">
+                <h2 class="message-title">My Dearest Ester Rose</h2>
+                <div class="message-content">
+                    <p>My beautiful Boo, on this special day, I want to celebrate you and all that you are. You are the most incredible person I know - so <i>kind</i> and <i>soft-spoken</i>, with a heart that radiates pure love and goodness.</p>
+                    
+                    <p>I love you more than words can express. Your love for God inspires me every day, and your loyalty is a rare and precious gift. You bring so much light and joy into my life, and I'm endlessly grateful for you.</p>
+                    
+                    <p>Today is all about you, my love. May this year bring you closer to your dreams, fill your days with laughter, and surround you with the same warmth you give to everyone around you.</p>
+                </div>
+                
+                <div class="qualities">
+                    <div class="quality"><i class="fas fa-heart"></i> Kind-hearted</div>
+                    <div class="quality"><i class="fas fa-dove"></i> God-loving</div>
+                    <div class="quality"><i class="fas fa-star"></i> Loyal</div>
+                    <div class="quality"><i class="fas fa-smile"></i> Soft-spoken</div>
+                    <div class="quality"><i class="fas fa-gem"></i> Precious</div>
+                    <div class="quality"><i class="fas fa-sun"></i> Radiant</div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="emoji-section">
+            ❤️ 🎂 🎉 🥳 🎈 🎁 🧸 🌹 💖 🦋 🎀 🌸 💐 🕊️
+        </div>
+    </div>
+    
+    <footer>
+        Made with infinite love for Ester Rose on her special day.<br>
+        You are my greatest blessing. Happy Birthday, my Boo! 💖
+    </footer>
+    
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-btn" id="playBtn">
+            <i class="fas fa-play"></i>
+        </button>
+        <div class="music-info">
+            Soft Instrumental: "Love Theme"
+        </div>
+    </div>
+    
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Create floating emojis
+        const floatingEmojisContainer = document.getElementById('floating-emojis');
+        const loveEmojis = ['❤️', '💖', '💕', '💗', '💓', '💞', '💝', '🌸', '🌹', '🎀', '🧸', '🦋', '🥰', '😍', '💐'];
+        
+        for (let i = 0; i < 25; i++) {
+            const emoji = document.createElement('div');
+            emoji.className = 'floating-emoji';
+            emoji.textContent = loveEmojis[Math.floor(Math.random() * loveEmojis.length)];
+            emoji.style.left = `${Math.random() * 100}%`;
+            emoji.style.animationDelay = `${Math.random() * 5}s`;
+            emoji.style.fontSize = `${Math.random() * 1.5 + 1.5}rem`;
+            floatingEmojisContainer.appendChild(emoji);
+        }
+        
+        // Music player functionality
+        const bgMusic = document.getElementById('bg-music');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = playBtn.querySelector('i');
+        
+        let isPlaying = false;
+        
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                playIcon.className = 'fas fa-play';
+            } else {
+                bgMusic.play().catch(e => {
+                    // If autoplay is blocked, show a message
+                    alert("Please click the play button to start the music. Some browsers require user interaction to play audio.");
+                });
+                playIcon.className = 'fas fa-pause';
+            }
+            isPlaying = !isPlaying;
+        });
+        
+        // Autoplay music with user interaction
+        document.addEventListener('click', function initAudio() {
+            if (!isPlaying) {
+                bgMusic.play().then(() => {
+                    isPlaying = true;
+                    playIcon.className = 'fas fa-pause';
+                }).catch(e => {
+                    // If autoplay fails, just wait for manual play
+                });
+            }
+            document.removeEventListener('click', initAudio);
+        });
+        
+        // Add a subtle pulsing effect to the title
+        const title = document.querySelector('h1');
+        setInterval(() => {
+            title.style.transform = title.style.transform === 'scale(1.02)' ? 'scale(1)' : 'scale(1.02)';
+            title.style.transition = 'transform 0.5s ease';
+        }, 1500);
+    </script>
+</body>
+</html>
